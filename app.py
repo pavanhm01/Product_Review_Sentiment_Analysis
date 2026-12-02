@@ -1,26 +1,39 @@
-from flask import Flask, render_template, request, jsonify
-import nltk
-import re
 import os
+import re
+import nltk
+
+from flask import Flask, render_template, request, jsonify
 from nltk.sentiment import SentimentIntensityAnalyzer
 
-# Flask configuration for Vercel public folder
-app = Flask(__name__, static_folder="public", static_url_path="")
 
-# NLTK configuration for Vercel writable storage
-NLTK_DATA_DIR = "/tmp/nltk_data"
-os.makedirs(NLTK_DATA_DIR, exist_ok=True)
-nltk.data.path.insert(0, NLTK_DATA_DIR)
+# ==========================================
+# FLASK APPLICATION
+# ==========================================
 
-nltk.download(
-    "vader_lexicon",
-    download_dir=NLTK_DATA_DIR,
-    quiet=True
+app = Flask(
+    __name__,
+    static_folder="public",
+    static_url_path=""
 )
+
+
+# ==========================================
+# LOAD VADER LEXICON
+# ==========================================
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+NLTK_DATA_DIR = os.path.join(BASE_DIR, "nltk_data")
+
+nltk.data.path.insert(0, NLTK_DATA_DIR)
 
 analyzer = SentimentIntensityAnalyzer()
 
-# Custom sentiment vocabulary
+
+# ==========================================
+# CUSTOM SENTIMENT VOCABULARY
+# ==========================================
+
 analyzer.lexicon.update({
     "disaster": -4.0,
     "disappointing": -3.0,
@@ -35,9 +48,14 @@ analyzer.lexicon.update({
 })
 
 
+# ==========================================
+# SENTIMENT PREDICTION
+# ==========================================
+
 def predict_sentiment(review):
 
     scores = analyzer.polarity_scores(review)
+
     text = review.lower()
 
     neutral_phrases = [
@@ -85,7 +103,11 @@ def predict_sentiment(review):
     else:
         result = "Neutral"
 
-    # Word-level analysis
+
+    # ======================================
+    # WORD-LEVEL ANALYSIS
+    # ======================================
+
     tokens = re.findall(r"\b[\w']+\b", review)
 
     word_analysis = []
@@ -96,8 +118,10 @@ def predict_sentiment(review):
 
         if value > 0:
             label = "Positive"
+
         elif value < 0:
             label = "Negative"
+
         else:
             label = "Neutral"
 
@@ -106,6 +130,7 @@ def predict_sentiment(review):
             "value": round(value, 2),
             "label": label
         })
+
 
     return {
         "sentiment": result,
@@ -117,25 +142,44 @@ def predict_sentiment(review):
     }
 
 
+# ==========================================
+# HOME PAGE
+# ==========================================
+
 @app.route("/")
 def home():
+
     return render_template("index.html")
 
+
+# ==========================================
+# ANALYSE REVIEW API
+# ==========================================
 
 @app.route("/analyse", methods=["POST"])
 def analyse():
 
     data = request.get_json(silent=True) or {}
+
     review = data.get("review", "").strip()
 
     if not review:
-        return jsonify({"error": "Enter a review first"}), 400
+        return jsonify({
+            "error": "Enter a review first"
+        }), 400
 
     if len(review) > 1000:
-        return jsonify({"error": "Review is too long"}), 400
+        return jsonify({
+            "error": "Review is too long"
+        }), 400
 
     return jsonify(predict_sentiment(review))
 
 
+# ==========================================
+# RUN APPLICATION LOCALLY
+# ==========================================
+
 if __name__ == "__main__":
+
     app.run(debug=True)
