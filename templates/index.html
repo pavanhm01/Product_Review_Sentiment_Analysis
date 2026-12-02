@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sentiment X-Ray | AI Analyzer</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">✦ SENTIMENT <span>X-RAY</span></div>
+        <div class="status">● AI ENGINE ACTIVE</div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <p class="tag">ARTIFICIAL INTELLIGENCE · NLP</p>
+
+        <h1>
+            Understand the emotion<br>
+            <span>behind every word.</span>
+        </h1>
+
+        <p class="subtitle">
+            An intelligent review analyser that discovers
+            positive, negative and neutral emotions.
+        </p>
+
+    </section>
+
+
+    <main class="container">
+
+
+        <!-- SECTION 1: INPUT -->
+        <section class="card input-card">
+
+            <div class="heading">
+                <span>01 / INPUT</span>
+                <h2>Analyse your review</h2>
+            </div>
+
+            <textarea
+                id="review"
+                placeholder="Enter any product review here...">
+            </textarea>
+
+            <div class="examples">
+
+                <button onclick="setReview('The camera quality is excellent')">
+                    Positive example
+                </button>
+
+                <button onclick="setReview('The battery quality is terrible')">
+                    Negative example
+                </button>
+
+                <button onclick="setReview('The product is okay')">
+                    Neutral example
+                </button>
+
+            </div>
+
+            <button class="analyse-btn" onclick="analyseReview()">
+                Analyse Sentiment →
+            </button>
+
+        </section>
+
+
+        <!-- SECTION 2: SENTIMENT RESULT -->
+        <section class="card result-card">
+
+            <div class="heading">
+                <span>02 / ANALYSIS</span>
+                <h2>Sentiment result</h2>
+            </div>
+
+            <div id="loader" class="loader hidden">
+
+                <div class="spinner"></div>
+
+                <p>Analysing your review...</p>
+
+            </div>
+
+
+            <div id="result" class="hidden">
+
+                <div class="result-box">
+
+                    <p>OVERALL SENTIMENT</p>
+
+                    <h1 id="sentiment">Positive</h1>
+
+                    <p id="compound">Compound score: 0.00</p>
+
+                </div>
+
+
+                <!-- POSITIVE SCORE -->
+                <div class="score">
+
+                    <p>
+                        Positive
+                        <span id="positiveValue">0%</span>
+                    </p>
+
+                    <div class="bar">
+                        <div id="positiveBar" class="positive"></div>
+                    </div>
+
+                </div>
+
+
+                <!-- NEGATIVE SCORE -->
+                <div class="score">
+
+                    <p>
+                        Negative
+                        <span id="negativeValue">0%</span>
+                    </p>
+
+                    <div class="bar">
+                        <div id="negativeBar" class="negative"></div>
+                    </div>
+
+                </div>
+
+
+                <!-- NEUTRAL SCORE -->
+                <div class="score">
+
+                    <p>
+                        Neutral
+                        <span id="neutralValue">0%</span>
+                    </p>
+
+                    <div class="bar">
+                        <div id="neutralBar" class="neutral"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div id="initial">
+
+                <div class="brain">✦</div>
+
+                <h3>Waiting for your review</h3>
+
+                <p>Your analysis will appear here.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 3: LIVE AI EXPLANATION -->
+        <section class="card process-card" id="liveAnalysis">
+
+            <div class="heading">
+
+                <span>03 / LIVE AI EXPLANATION</span>
+
+                <h2>See how sentiment is detected</h2>
+
+            </div>
+
+
+            <!-- STEP 1: TOKENIZATION -->
+            <div class="analysis-stage">
+
+                <h3>STEP 1 — TOKENIZATION</h3>
+
+                <p>
+                    The review is separated into individual words.
+                </p>
+
+                <div id="tokenArea" class="token-area">
+
+                    <span class="waiting">
+                        Waiting for a review...
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 2: WORD IDENTIFICATION -->
+            <div class="analysis-stage">
+
+                <h3>STEP 2 — WORD SENTIMENT IDENTIFICATION</h3>
+
+                <p>
+                    Each word is checked against the VADER sentiment lexicon.
+                </p>
+
+                <div id="wordExplanation" class="word-explanation">
+
+                    Word analysis will appear here.
+
+                </div>
+
+
+                <div class="legend">
+
+                    <span class="positive-text">● Positive</span>
+
+                    <span class="negative-text">● Negative</span>
+
+                    <span class="neutral-text">
+                        ● Neutral / Not in lexicon
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 3: SENTIMENT CALCULATION -->
+            <div class="analysis-stage">
+
+                <h3>STEP 3 — SENTIMENT CALCULATION</h3>
+
+                <p>
+                    VADER evaluates the complete sentence,
+                    including contextual effects.
+                </p>
+
+
+                <!-- SENTIMENT PROPORTIONS -->
+                <div class="score-display">
+
+                    <div>
+
+                        <span>Positive</span>
+
+                        <strong id="analysisPositive">0%</strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>Negative</span>
+
+                        <strong id="analysisNegative">0%</strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>Neutral</span>
+
+                        <strong id="analysisNeutral">0%</strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COMPOUND SCORE -->
+                <div class="compound-display">
+
+                    Compound Score:
+
+                    <strong id="analysisCompound">
+                        Waiting...
+                    </strong>
+
+                </div>
+
+
+                <!-- CALCULATION EXPLANATION -->
+                <div class="calculation-panel">
+
+                    <h3>HOW VADER CALCULATES SENTIMENT</h3>
+
+
+                    <div class="calculation-step" id="calc1">
+
+                        <strong>1. Word Sentiment</strong>
+
+                        <p>
+                            Identifying positive, negative and
+                            neutral word values.
+                        </p>
+
+                    </div>
+
+
+                    <div class="calculation-step" id="calc2">
+
+                        <strong>2. Contextual Adjustment</strong>
+
+                        <p>
+                            Considering negation, intensity,
+                            punctuation and contrast.
+                        </p>
+
+                    </div>
+
+
+                    <div class="calculation-step" id="calc3">
+
+                        <strong>3. Compound Score Formula</strong>
+
+                        <p>
+                            Compound = S / √(S² + 15)
+                        </p>
+
+                        <p id="rawScore">
+                            Adjusted valence: Waiting...
+                        </p>
+
+                    </div>
+
+
+                    <div class="calculation-step" id="calc4">
+
+                        <strong>4. Final Classification</strong>
+
+                        <p id="calcResult">
+                            Waiting for calculation...
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 4: FINAL DECISION -->
+            <div class="analysis-stage">
+
+                <h3>STEP 4 — FINAL DECISION</h3>
+
+
+                <!-- DECISION EXPLANATION -->
+                <div id="decisionFlow" class="decision-flow">
+
+                    Waiting for sentiment calculation...
+
+                </div>
+
+
+                <!-- CLASSIFICATION THRESHOLDS -->
+                <div class="decision-scale">
+
+                    <h3>VADER CLASSIFICATION THRESHOLDS</h3>
+
+
+                    <div class="scale-container">
+
+                        <div class="scale negative-zone">
+
+                            <strong>NEGATIVE</strong>
+
+                            <span>≤ -0.25</span>
+
+                        </div>
+
+
+                        <div class="scale neutral-zone">
+
+                            <strong>NEUTRAL</strong>
+
+                            <span>-0.25 to +0.25</span>
+
+                        </div>
+
+
+                        <div class="scale positive-zone">
+
+                            <strong>POSITIVE</strong>
+
+                            <span>≥ +0.25</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- COMPOUND SCORE INDICATOR -->
+                    <div class="score-indicator">
+
+                        <span>YOUR COMPOUND SCORE</span>
+
+                        <strong id="scorePointer">
+                            Waiting...
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FINAL PREDICTION -->
+                <div id="finalExplanation" class="final-explanation">
+
+                    Your final prediction will appear here.
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 4: STATISTICS DASHBOARD -->
+        <section class="card chart-card">
+
+            <div class="heading">
+
+                <span>04 / DASHBOARD</span>
+
+                <h2>Review statistics</h2>
+
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="sentimentChart"></canvas>
+
+            </div>
+
+            <p class="chart-note">
+                Statistics from reviews analysed during this session.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        SENTIMENT X-RAY | PRODUCT REVIEW SENTIMENT ANALYSIS
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="/script.js"></script>
+
+</body>
+
+</html>

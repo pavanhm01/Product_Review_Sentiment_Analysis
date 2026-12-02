@@ -1,0 +1,813 @@
+/* =========================================
+   SENTIMENT X-RAY - COMPLETE CSS
+========================================= */
+
+
+/* GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0d0b18;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    width: 100%;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #29243d;
+    background: #111020;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+.status {
+    color: #65e5b5;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 55px;
+}
+
+.tag {
+    color: #65e5b5;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.subtitle {
+    color: #aaa6c2;
+    margin-top: 20px;
+    font-size: 17px;
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.container {
+    width: 86%;
+    max-width: 1450px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+
+/* =========================================
+   CARDS
+========================================= */
+
+.card {
+    background: #191729;
+    border: 1px solid #39334f;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    border-color: #7762b7;
+    transform: translateY(-2px);
+}
+
+.heading span {
+    color: #65e5d0;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.heading h2 {
+    font-size: 25px;
+    margin-top: 8px;
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   REVIEW INPUT
+========================================= */
+
+textarea {
+    width: 100%;
+    min-height: 150px;
+    resize: vertical;
+    padding: 18px;
+    background: #0f0d1b;
+    border: 1px solid #514477;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-family: monospace;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 12px rgba(167, 139, 250, 0.2);
+}
+
+.examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 20px 0;
+}
+
+.examples button {
+    padding: 9px 14px;
+    border-radius: 30px;
+    border: 1px solid #514477;
+    background: #29243d;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.examples button:hover {
+    background: #514477;
+}
+
+
+/* =========================================
+   ANALYSE BUTTON
+========================================= */
+
+.analyse-btn {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #9b75f5, #58d8c5);
+    color: #111020;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.analyse-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 25px rgba(167, 139, 250, 0.3);
+}
+
+
+/* =========================================
+   RESULT SECTION
+========================================= */
+
+.result-box {
+    background: #27223d;
+    padding: 25px;
+    border-radius: 14px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.result-box p {
+    color: #aaa6c2;
+    font-size: 13px;
+}
+
+.result-box h1 {
+    font-size: 36px;
+    margin: 8px 0;
+}
+
+.score {
+    margin: 22px 0;
+}
+
+.score p {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.bar {
+    height: 10px;
+    background: #343047;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar div {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    transition: width 1s ease;
+}
+
+.positive {
+    background-color: #65e5b5;
+}
+
+.negative {
+    background-color: #ff718f;
+}
+
+.neutral {
+    background-color: #a78bfa;
+}
+
+
+/* =========================================
+   LOADER
+========================================= */
+
+.loader {
+    text-align: center;
+    padding: 40px;
+}
+
+.spinner {
+    width: 45px;
+    height: 45px;
+    border: 4px solid #39334f;
+    border-top: 4px solid #a78bfa;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: auto;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.brain {
+    font-size: 45px;
+    color: #a78bfa;
+    text-align: center;
+}
+
+#initial {
+    text-align: center;
+    padding: 35px;
+}
+
+#initial p {
+    color: #aaa6c2;
+}
+
+
+/* =========================================
+   FULL WIDTH SECTIONS
+========================================= */
+
+.process-card,
+.chart-card {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================
+   LIVE AI EXPLANATION
+========================================= */
+
+.analysis-stage {
+    background: #211d35;
+    border: 1px solid #514477;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 22px 0;
+}
+
+.analysis-stage h3 {
+    color: #a78bfa;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.analysis-stage > p {
+    color: #aaa6c2;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   STEP 1 - TOKENIZATION
+   IMPORTANT LAYOUT FIX
+========================================= */
+
+.token-area {
+    display: block !important;
+    width: 100%;
+    min-height: 85px;
+    padding: 22px;
+    background: #111020;
+    border: 1px solid #39334f;
+    border-radius: 12px;
+
+    /* Preserve sentence layout */
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+
+    /* Continuous sentence spacing */
+    line-height: 3;
+    font-size: 17px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+
+/* Individual words */
+
+.token {
+    display: inline !important;
+    padding: 3px 5px;
+    margin: 0 1px;
+    border-radius: 5px;
+    line-height: 2.3;
+    transition: all 0.35s ease;
+}
+
+
+/* Positive word highlighting */
+
+.token.positive {
+    color: #65e5b5 !important;
+    background: rgba(101, 229, 181, 0.15);
+    border: 1px solid #65e5b5;
+    font-weight: 700;
+    box-shadow: 0 0 8px rgba(101, 229, 181, 0.2);
+}
+
+
+/* Negative word highlighting */
+
+.token.negative {
+    color: #ff718f !important;
+    background: rgba(255, 113, 143, 0.15);
+    border: 1px solid #ff718f;
+    font-weight: 700;
+    box-shadow: 0 0 8px rgba(255, 113, 143, 0.2);
+}
+
+
+/* Neutral word highlighting */
+
+.token.neutral {
+    color: #ffffff !important;
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+
+/* =========================================
+   STEP 2 - WORD EXPLANATION
+========================================= */
+
+.word-explanation {
+    margin-top: 20px;
+}
+
+.detection-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.detection-card {
+    padding: 18px;
+    border-radius: 12px;
+    background: #151225;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detection-card span {
+    font-size: 12px;
+}
+
+.detection-card strong {
+    font-size: 25px;
+}
+
+.positive-card {
+    border: 1px solid #65e5b5;
+    color: #65e5b5;
+}
+
+.negative-card {
+    border: 1px solid #ff718f;
+    color: #ff718f;
+}
+
+.neutral-card {
+    border: 1px solid #a78bfa;
+    color: #a78bfa;
+}
+
+
+/* Word explanation rows */
+
+.word-row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    margin: 8px 0;
+    background: #151225;
+    border-radius: 9px;
+    border-left: 4px solid #a78bfa;
+    animation: fadeIn 0.3s ease;
+}
+
+.word-row.positive {
+    border-left-color: #65e5b5;
+}
+
+.word-row.negative {
+    border-left-color: #ff718f;
+}
+
+.word-row.neutral {
+    border-left-color: #a78bfa;
+}
+
+.word-row span {
+    font-size: 13px;
+    color: #aaa6c2;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.positive-text {
+    color: #65e5b5;
+}
+
+.negative-text {
+    color: #ff718f;
+}
+
+.neutral-text {
+    color: #a78bfa;
+}
+
+
+/* =========================================
+   STEP 3 - SENTIMENT CALCULATION
+========================================= */
+
+.score-display {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.score-display div {
+    background: #151225;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.score-display span {
+    color: #ffffff;
+}
+
+.score-display strong {
+    color: #65e5b5;
+    font-size: 25px;
+}
+
+.compound-display {
+    background: #302849;
+    border: 1px solid #7762b7;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+    font-size: 18px;
+}
+
+.compound-display strong {
+    color: #a78bfa;
+    font-size: 25px;
+    margin-left: 10px;
+}
+
+
+/* Calculation explanation */
+
+.calculation-panel {
+    margin-top: 25px;
+}
+
+.calculation-panel > h3 {
+    margin-bottom: 18px;
+}
+
+.calculation-step {
+    background: #151225;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 12px 0;
+    border-left: 4px solid #514477;
+    opacity: 0.65;
+    transition: all 0.4s ease;
+}
+
+.calculation-step strong {
+    font-size: 16px;
+}
+
+.calculation-step p {
+    color: #aaa6c2;
+    margin-top: 8px;
+}
+
+.calculation-step.active {
+    opacity: 1;
+    border-left-color: #65e5b5;
+    background: #29243d;
+    transform: translateX(5px);
+    box-shadow: 0 0 15px rgba(101, 229, 181, 0.12);
+}
+
+
+/* =========================================
+   STEP 4 - FINAL DECISION
+========================================= */
+
+.decision-flow {
+    background: #151225;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 4px solid #a78bfa;
+    color: #d0cce0;
+    line-height: 2;
+    min-height: 90px;
+}
+
+
+/* Classification scale */
+
+.decision-scale {
+    background: #211d35;
+    padding: 22px;
+    border-radius: 12px;
+    margin-top: 20px;
+    border: 1px solid #514477;
+}
+
+.decision-scale h3 {
+    color: #a78bfa;
+    margin-bottom: 20px;
+}
+
+.scale-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.scale {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 10px;
+    border-radius: 10px;
+    gap: 8px;
+    text-align: center;
+}
+
+.negative-zone {
+    background: rgba(255, 113, 143, 0.15);
+    color: #ff718f;
+    border: 1px solid #ff718f;
+}
+
+.neutral-zone {
+    background: rgba(167, 139, 250, 0.15);
+    color: #a78bfa;
+    border: 1px solid #a78bfa;
+}
+
+.positive-zone {
+    background: rgba(101, 229, 181, 0.15);
+    color: #65e5b5;
+    border: 1px solid #65e5b5;
+}
+
+.score-indicator {
+    margin-top: 20px;
+    padding: 20px;
+    background: #151225;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.score-indicator span {
+    color: #aaa6c2;
+}
+
+.score-indicator strong {
+    font-size: 24px;
+    color: #a78bfa;
+}
+
+
+/* Final prediction */
+
+.final-explanation {
+    text-align: center;
+    padding: 25px;
+    margin-top: 18px;
+    border-radius: 12px;
+    background: #302849;
+    border: 1px solid #7762b7;
+    font-size: 22px;
+    font-weight: 800;
+    color: #a78bfa;
+    animation: fadeIn 0.6s ease;
+}
+
+
+/* =========================================
+   CHART SECTION
+========================================= */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    height: 300px;
+    margin: 20px auto;
+}
+
+.chart-note {
+    text-align: center;
+    color: #aaa6c2;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    text-align: center;
+    padding: 45px 15px;
+    margin-top: 35px;
+    color: #77718e;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .container {
+        width: 92%;
+        grid-template-columns: 1fr;
+    }
+
+    .process-card,
+    .chart-card {
+        grid-column: auto;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .status {
+        font-size: 10px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .detection-summary,
+    .score-display {
+        grid-template-columns: 1fr;
+    }
+
+    .word-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .scale-container {
+        grid-template-columns: 1fr;
+    }
+
+    .token-area {
+        font-size: 15px;
+        padding: 14px;
+    }
+
+    .score-indicator {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+}
